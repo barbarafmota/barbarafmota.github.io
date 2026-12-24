@@ -28,7 +28,7 @@
 
     /* ==========================================================================
        COLOURS
-       The site is a shelf of seven volumes, one colour each.
+       The site is a shelf of eight volumes, one colour each.
        To recolour a section, change its --cover (background) and --ink (text).
        ========================================================================== */
     :root { --spine: 64px; --ease: cubic-bezier(.22, 1, .36, 1); }
@@ -40,6 +40,7 @@
     .talks        { --cover: #a3bac8; --ink: #10222d; }
     .blog         { --cover: #000811; --ink: #c9f6f4; }
     .honours      { --cover: #d2abb6; --ink: #331320; }
+    .cv           { --cover: #bdb8b3; --ink: #221c1a; }
 
     @media (prefers-color-scheme: dark) {
       .about        { --cover: #4a2a39; --ink: #f7e6ed; }
@@ -48,6 +49,7 @@
       .research     { --cover: #33493d; --ink: #e1f0e6; }
       .talks        { --cover: #33495a; --ink: #e1edf5; }
       .honours      { --cover: #5c3c47; --ink: #f8e4ea; }
+      .cv           { --cover: #45403d; --ink: #f0ebe7; }
     }
 
     /* ==========================================================================
@@ -123,7 +125,7 @@
 
       /* Fixed width, so text does not re-wrap while the volume opens */
       .js .page {
-        width: calc(100vw - 6 * var(--spine) - var(--scrollbar, 0px));
+        width: calc(100vw - 7 * var(--spine) - var(--scrollbar, 0px));
         min-height: 100vh; min-height: 100dvh;
       }
     }
@@ -132,7 +134,7 @@
     @media (max-width: 960px) {
       .js .shelf {
         display: grid;
-        grid-template-columns: repeat(7, minmax(0, 1fr));
+        grid-template-columns: repeat(8, minmax(0, 1fr));
         grid-template-rows: 8.5rem auto;
         min-height: 100vh; min-height: 100dvh;
       }
@@ -168,6 +170,7 @@
       font-weight: 800; letter-spacing: -.035em; line-height: .96;
       margin-bottom: clamp(2rem, 4vw, 3.25rem);
     }
+    cite { font-style: italic; }
     .entries > li + li { margin-top: 2.5rem; }
     .entries h3 { font-size: 1.4rem; font-weight: 700; letter-spacing: -.01em; }
     .entries p { max-width: 68ch; margin-top: .45rem; }
@@ -196,12 +199,32 @@
     .publications h3 { font-size: clamp(1.4rem, 2.3vw, 1.9rem); max-width: 30em; }
     .publications .entries > li + li { margin-top: 3rem; }
 
+    /* RESEARCH */
+    .project h3 { font-size: clamp(1.5rem, 2.8vw, 2.25rem); letter-spacing: -.02em; max-width: 20em; }
+    .project p { max-width: 66ch; margin-top: 1rem; }
+    .project h3 + p { margin: .6rem 0 1.75rem; font-weight: 700; }
+
     /* BLOG */
     .blog .title { margin-bottom: 1rem; }
     .blog .cover-link { display: block; max-width: 60rem; }
     .blog img { width: 100%; aspect-ratio: 2 / 1; object-fit: cover; }
     .blog .cover-link:focus-visible { outline-offset: 6px; }
     .blog .go { margin-top: 1.25rem; font-size: 1.4rem; font-weight: 700; }
+
+    /* CV */
+    .button {
+      display: inline-block; padding: .7rem 1.3rem;
+      background: var(--ink); color: var(--cover);
+      font-weight: 700; text-decoration: none;
+    }
+    .button:hover { text-decoration: underline; }
+    .about .button { margin-top: 1.5rem; }
+    .cv h3 { font-size: 1.4rem; margin: 2.5rem 0 .5rem; }
+    .cv p, .cv ul { max-width: 62ch; }
+    .levels { border-collapse: collapse; margin: .75rem 0; }
+    .levels th, .levels td { padding: .45rem 1.75rem .45rem 0; text-align: left; vertical-align: bottom; }
+    .levels :is(th, td):last-child { padding-right: .5rem; }
+    .levels tbody tr { border-top: 1px solid currentColor; }
 
     /* HONOURS: the award leads */
     .honours .entries > li:first-child h3 { font-size: clamp(1.7rem, 3.2vw, 2.6rem); letter-spacing: -.025em; max-width: 17em; }
@@ -225,6 +248,7 @@
       .about h2 { clear: both; margin-top: 0; }
       .dated > li { grid-template-columns: minmax(0, 1fr); row-gap: .2rem; }
       .entries h3 { font-size: 1.25rem; }
+      .levels th, .levels td { padding-right: 1rem; }
     }
 
     /* PRINT: the whole site as a plain CV */
@@ -232,6 +256,7 @@
       body { background: none; font-size: 10.5pt; }
       .js .shelf, .js .volume, .js .page, .js .open .page { display: block !important; width: auto !important; min-height: 0 !important; overflow: visible !important; }
       .volume, .js .page { background: none !important; color: #000 !important; padding: 0 0 1.5rem; }
+      .button { display: none; }
       .js .spine, .js .open .spine, .skip, .page > footer, .about .portrait, .blog img { display: none !important; }
       .title { font-size: 18pt; margin-bottom: .8rem; }
       .about .name { font-size: 28pt; }
@@ -265,6 +290,7 @@
           <li><a href="https://mastodon.social/@barbaramota" target="_blank" rel="noopener me">Mastodon</a></li>
           <li><a href="https://twitter.com/barbarafmota" target="_blank" rel="noopener">Twitter</a></li>
         </ul>
+        <a class="button" href="CV_Barbara_Mota.pdf" target="_blank" rel="noopener">Download CV (PDF)</a>
         </div>
       </section>
     </div>
@@ -279,15 +305,15 @@
             <span class="when">2026–Present</span>
             <div>
               <h3>Ph.D. Candidate, Sociology</h3>
-              <p>Freie Universität Berlin</p>
-              <p>Title: <cite>Algorithmic Affects: Media Framing, Power, and Artificial Intelligence (AI) Asymmetries Across Europe</cite></p>
+              <p>Freie Universität Berlin (FU-Berlin), Berlin, Germany</p>
+              <p>Project: <cite>Promised Futures: emotions, imaginaries, and power in AI discourse</cite></p>
             </div>
           </li>
           <li>
             <span class="when">2022–2025</span>
             <div>
               <h3>Master of Arts, Sociology (European Societies)</h3>
-              <p>Freie Universität Berlin</p>
+              <p>Freie Universität Berlin (FU-Berlin), Berlin, Germany</p>
               <p>Title: <cite>Weapon or Wonder? The Media's Political Framing of AI Across the Global North and South</cite></p>
             </div>
           </li>
@@ -295,7 +321,7 @@
             <span class="when">2016–2018</span>
             <div>
               <h3>Master in Sociology</h3>
-              <p>Federal University of Pernambuco</p>
+              <p>Federal University of Pernambuco (UFPE), Recife, Brazil</p>
               <p>Title: <cite>Government of algorithms? WikiLeaks, technopolitics and invisible filters on the society of control</cite></p>
             </div>
           </li>
@@ -303,8 +329,8 @@
             <span class="when">2010–2015</span>
             <div>
               <h3>Bachelor of Social Sciences</h3>
-              <p>Federal University of Pernambuco</p>
-              <p>Title: <cite>Who control the politics of no one? Anonymous Brazil and hacktivism in communication networks</cite></p>
+              <p>Federal University of Pernambuco (UFPE), Recife, Brazil</p>
+              <p>Title: <cite>Who Controls Nobody's Politics? Anonymous Brazil and hacktivism in communication networks</cite></p>
             </div>
           </li>
         </ol>
@@ -318,35 +344,45 @@
         <h2 class="title" id="publications-title">Publications</h2>
         <ul class="entries">
           <li>
-            <h3>Weapon, wonder or both? Political framings of AI in global north and south media</h3>
+            <h3><a href="https://www.tandfonline.com/doi/full/10.1080/1369118X.2026.2691775#abstract" target="_blank" rel="noopener">Weapon, wonder or both? Political framings of AI in global north and south media</a></h3>
             <p>Farias Mota, B. M.</p>
-            <p><cite>Information, Communication &amp; Society</cite>, 1–23. <a href="https://www.tandfonline.com/doi/full/10.1080/1369118X.2026.2691775#abstract" target="_blank" rel="noopener">https://doi.org/10.1080/<wbr>1369118X.2026.2691775</a></p>
+            <p><cite>Information, Communication &amp; Society</cite>, 1–23, Taylor &amp; Francis, 2026. <a href="https://doi.org/10.1080/1369118X.2026.2691775" target="_blank" rel="noopener">https://doi.org/10.1080/<wbr>1369118X.2026.2691775</a></p>
           </li>
           <li>
-            <h3 lang="pt-BR">Quem controla a política de ninguém? Anonymous Brasil e o ativismo hacker nas redes de comunicação</h3>
-            <p>Mota, B. M. F., &amp; Figueiredo Filho, D. B.</p>
-            <p><cite lang="pt-BR">Emancipação</cite>, 15(2), 299–316, 2015</p>
+            <h3><a href="https://cadmus.eui.eu/entities/publication/52afc04b-53ac-4fdd-a6f6-cc470f956083" target="_blank" rel="noopener">AI and Citizenship in Democratic Governance: Mediation, Power, and Accountability</a></h3>
+            <p>European University Institute (EUI), 2026</p>
           </li>
           <li>
-            <h3 lang="pt-BR">Hacking político: crime cibernético ou manifestação legal de protesto?</h3>
+            <h3><a href="https://revistas.ufg.br/fcs/article/view/71924" target="_blank" rel="noopener"><span lang="pt-BR">Métodos quantitativos em Ciência Política</span> (Review Quantitative Methods in Political Science)</a></h3>
+            <p>Mota, B. M. F.</p>
+            <p><cite lang="pt-BR">Sociedade e Cultura</cite>, 25, Universidade Federal de Goiás, 2022</p>
+          </li>
+          <li>
+            <h3><a href="https://periodicos.ufes.br/argumentum/article/view/13396" target="_blank" rel="noopener"><span lang="pt-BR">Hacking político: crime cibernético ou manifestação legal de protesto?</span> (Political hacking: cyber crime or legal protest demonstration?)</a></h3>
             <p>Mota, B. M. F., Hayashi, R., &amp; Fernandes, A. T.</p>
             <p><cite>Argumentum</cite>, 8(3), 122–132, 2016</p>
           </li>
           <li>
-            <h3 lang="pt-BR">Métodos quantitativos em Ciência Política</h3>
-            <p>Mota, B. M. F.</p>
-            <p><cite lang="pt-BR">Sociedade e Cultura</cite>, 25, Universidade Federal de Goiás, 2022</p>
+            <h3><a href="https://revistas.uepg.br/index.php/emancipacao/article/view/7730" target="_blank" rel="noopener"><span lang="pt-BR">Quem controla a política de ninguém? Anonymous Brasil e o ativismo hacker nas redes de comunicação</span> (Who Controls Nobody's Politics? Anonymous Brazil and hacktivism in communication networks)</a></h3>
+            <p>Mota, B. M. F., &amp; Figueiredo Filho, D. B.</p>
+            <p><cite lang="pt-BR">Emancipação</cite>, Ponta Grossa, 15(2), 299–316, 2015</p>
           </li>
         </ul>
       </section>
     </div>
 
-    <!-- RESEARCH: replace the paragraph below with your projects -->
+    <!-- RESEARCH -->
     <div class="volume research">
       <a class="spine" href="#research">Research</a>
       <section class="page" id="research" tabindex="-1" aria-labelledby="research-title">
         <h2 class="title" id="research-title">Research</h2>
-        <p>This section is being prepared. See <a href="#publications">Publications</a> and <a href="#talks">Talks &amp; Events</a>.</p>
+        <div class="project">
+          <h3>Promised Futures: emotions, imaginaries, and power in AI discourse</h3>
+          <p>Doctoral project, Institute of Sociology, Freie Universität Berlin</p>
+          <p>In <cite>The Intelligence Age</cite> (2024), Sam Altman, CEO of OpenAI, tied the promise of shared prosperity to the expansion of computing power, energy and chips. Paradoxically, control over this infrastructure is concentrated in the hands of a few players. Nvidia alone, the leading supplier of the processors used to train and run AI models, holds more than 80% of the data-centre market for these chips. At the same time, the digital industry’s declared lobbying expenditure in the EU rose from €97 million to €151 million between 2021 and 2025. Promises made by figures such as Altman have also been shaping feelings and expectations about AI: hope of abundance, urgency in the face of geopolitical competition, and fear of its risks.</p>
+          <p>Beckert uses the concept of promissory legitimacy to describe the support an authority secures when its promises about the future are credible and serve to justify decisions in the present. This project extends the concept, originally formulated for political leaders, to the heads of AI companies. Building on it, the study will analyse the futures and risks of AI projected in these executives’ discourse and in news coverage, the feeling rules these projections convey, and the extent to which newspapers reproduce, transform or contest the industry’s visions. It seeks to understand under what conditions these projections cease to be corporate visions and become part of sociotechnical imaginaries, in the sense proposed by Jasanoff.</p>
+          <p>By bringing together corporate visions, journalistic mediation and public emotions, the research will contribute to an understanding of regulatory capture and the power asymmetries that shape public debate about AI in Europe, and inform the debate on a more transparent and democratically accountable European model of AI governance.</p>
+        </div>
       </section>
     </div>
 
@@ -356,6 +392,20 @@
       <section class="page" id="talks" tabindex="-1" aria-labelledby="talks-title">
         <h2 class="title" id="talks-title">Talks &amp; Events</h2>
         <ul class="entries dated">
+          <li>
+            <span class="when">14 Oct 2026</span>
+            <div>
+              <h3><a href="https://www.ipsa.org/sites/default/files/page/2026%20Wroclaw/2026%20Wroclaw%20Program.pdf" target="_blank" rel="noopener">AI and the New Digital Divide: Discourses, Power and Global Asymmetries</a></h3>
+              <p>IPSA Regional Conference – Wrocław 2026, International Political Science Association (IPSA), University of Wrocław, Wrocław, Poland.</p>
+            </div>
+          </li>
+          <li>
+            <span class="when">09 Aug 2026</span>
+            <div>
+              <h3><a href="https://convention2.allacademic.com/one/asa/asa26/index.php?cmd=Online+Program+View+Paper&amp;selected_paper_id=2340269" target="_blank" rel="noopener">Power, Emotion and AI: A Comparative Media Analysis Across Asymmetric Technological Ecosystems</a></h3>
+              <p>121st ASA Annual Meeting, Media Sociology, Hilton, New York.</p>
+            </div>
+          </li>
           <li>
             <span class="when">20 Jun 2026</span>
             <div>
@@ -437,8 +487,15 @@
           <li>
             <span class="when">2026</span>
             <div>
+              <h3>3rd Place, 1st National Award for the Integral Protection of Children and Adolescents in Street Situations</h3>
+              <p>Brazilian Ministry of Human Rights and Citizenship (MDHC).</p>
+            </div>
+          </li>
+          <li>
+            <span class="when">2026</span>
+            <div>
               <h3>DAAD Conference Travel Grant (<span lang="de">Kongress- und Vortragsreisen</span>)</h3>
-              <p>German Academic Exchange Service (DAAD).</p>
+              <p>German Academic Exchange Service (DAAD), for presenting at the 121st ASA Annual Meeting, New York.</p>
             </div>
           </li>
           <li>
@@ -448,7 +505,56 @@
               <p>Brazilian Institute of Information in Science and Technology (IBICT), Ministry of Science, Technology and Innovation.</p>
             </div>
           </li>
+          <li>
+            <span class="when">2017–2018</span>
+            <div>
+              <h3>CAPES Scholarship</h3>
+              <p>Ministry of Education, Brazil.</p>
+            </div>
+          </li>
+          <li>
+            <span class="when">2017</span>
+            <div>
+              <h3>National Science Foundation (NSF) Grant</h3>
+              <p>Political Networks Conference, USA.</p>
+            </div>
+          </li>
         </ul>
+      </section>
+    </div>
+
+    <!-- CV -->
+    <div class="volume cv">
+      <a class="spine" href="#cv">CV</a>
+      <section class="page" id="cv" tabindex="-1" aria-labelledby="cv-title">
+        <h2 class="title" id="cv-title">CV</h2>
+        <p><a class="button" href="CV_Barbara_Mota.pdf" target="_blank" rel="noopener">Download CV (PDF)</a></p>
+
+        <h3>Skills</h3>
+        <p>Qualitative and quantitative data collection and analysis; topic modeling; sentiment analysis; NLP; policy analysis; grant proposal writing; statistical software and packages (Excel, STATA, SPSS, R); R, R Studio, R Markdown; GitHub; reference management software (Mendeley, Zotero and EndNote)</p>
+
+        <h3>Networks and Memberships</h3>
+        <ul>
+          <li>American Sociological Association (ASA), Member</li>
+          <li>European Political Science Society (EPSS), Member</li>
+        </ul>
+
+        <h3>Peer Review</h3>
+        <p>Ad hoc reviewer: <cite>Asian Journal of Communication</cite> (Taylor &amp; Francis), 2026</p>
+
+        <h3>Languages</h3>
+        <p>Mother tongue: Portuguese</p>
+        <table class="levels">
+          <thead><tr><td></td><th scope="col">English</th><th scope="col">German</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Listening</th><td>C1</td><td>B1</td></tr>
+            <tr><th scope="row">Reading</th><td>C1</td><td>B1</td></tr>
+            <tr><th scope="row">Spoken production</th><td>B2</td><td>B1</td></tr>
+            <tr><th scope="row">Spoken interaction</th><td>B2</td><td>B1</td></tr>
+            <tr><th scope="row">Writing</th><td>C1</td><td>B1</td></tr>
+          </tbody>
+        </table>
+        <p>Levels: A1 and A2: Basic user; B1 and B2: Independent user; C1 and C2: Proficient user</p>
       </section>
     </div>
 
