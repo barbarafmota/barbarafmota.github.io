@@ -28,7 +28,7 @@
 
     /* ==========================================================================
        COLOURS
-       The site is a shelf of eight volumes, one colour each.
+       The site is a shelf of seven volumes, one colour each.
        To recolour a section, change its --cover (background) and --ink (text).
        ========================================================================== */
     :root { --spine: 64px; --ease: cubic-bezier(.22, 1, .36, 1); }
@@ -40,7 +40,6 @@
     .talks        { --cover: #a3bac8; --ink: #10222d; }
     .blog         { --cover: #000811; --ink: #c9f6f4; }
     .honours      { --cover: #d2abb6; --ink: #331320; }
-    .cv           { --cover: #bdb8b3; --ink: #221c1a; }
 
     @media (prefers-color-scheme: dark) {
       .about        { --cover: #4a2a39; --ink: #f7e6ed; }
@@ -49,7 +48,6 @@
       .research     { --cover: #33493d; --ink: #e1f0e6; }
       .talks        { --cover: #33495a; --ink: #e1edf5; }
       .honours      { --cover: #5c3c47; --ink: #f8e4ea; }
-      .cv           { --cover: #45403d; --ink: #f0ebe7; }
     }
 
     /* ==========================================================================
@@ -125,7 +123,7 @@
 
       /* Fixed width, so text does not re-wrap while the volume opens */
       .js .page {
-        width: calc(100vw - 7 * var(--spine) - var(--scrollbar, 0px));
+        width: calc(100vw - 6 * var(--spine) - var(--scrollbar, 0px));
         min-height: 100vh; min-height: 100dvh;
       }
     }
@@ -134,7 +132,7 @@
     @media (max-width: 960px) {
       .js .shelf {
         display: grid;
-        grid-template-columns: repeat(8, minmax(0, 1fr));
+        grid-template-columns: repeat(7, minmax(0, 1fr));
         grid-template-rows: 8.5rem auto;
         min-height: 100vh; min-height: 100dvh;
       }
@@ -201,8 +199,6 @@
 
     /* RESEARCH */
     .project h3 { font-size: clamp(1.5rem, 2.8vw, 2.25rem); letter-spacing: -.02em; max-width: 20em; }
-    .project p { max-width: 66ch; margin-top: 1rem; }
-    .project h3 + p { margin: .6rem 0 1.75rem; font-weight: 700; }
 
     /* BLOG */
     .blog .title { margin-bottom: 1rem; }
@@ -211,7 +207,7 @@
     .blog .cover-link:focus-visible { outline-offset: 6px; }
     .blog .go { margin-top: 1.25rem; font-size: 1.4rem; font-weight: 700; }
 
-    /* CV */
+    /* CV BUTTON */
     .button {
       display: inline-block; padding: .7rem 1.3rem;
       background: var(--ink); color: var(--cover);
@@ -219,17 +215,11 @@
     }
     .button:hover { text-decoration: underline; }
     .about .button { margin-top: 1.5rem; }
-    .cv h3 { font-size: 1.4rem; margin: 2.5rem 0 .5rem; }
-    .cv p, .cv ul { max-width: 62ch; }
-    .levels { border-collapse: collapse; margin: .75rem 0; }
-    .levels th, .levels td { padding: .45rem 1.75rem .45rem 0; text-align: left; vertical-align: bottom; }
-    .levels :is(th, td):last-child { padding-right: .5rem; }
-    .levels tbody tr { border-top: 1px solid currentColor; }
 
     /* HONOURS: the award leads */
     .honours .entries > li:first-child h3 { font-size: clamp(1.7rem, 3.2vw, 2.6rem); letter-spacing: -.025em; max-width: 17em; }
 
-    footer { font-size: 1rem; display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; }
+    footer { font-size: 1rem; line-height: 1.5; display: flex; flex-wrap: wrap; align-items: center; gap: .25rem 1.5rem; }
     footer a { display: inline-block; padding: .2rem 0; }
     .about .page > footer { padding-top: 2rem; }
     .to-top { display: none; }
@@ -248,7 +238,6 @@
       .about h2 { clear: both; margin-top: 0; }
       .dated > li { grid-template-columns: minmax(0, 1fr); row-gap: .2rem; }
       .entries h3 { font-size: 1.25rem; }
-      .levels th, .levels td { padding-right: 1rem; }
     }
 
     /* PRINT: the whole site as a plain CV */
@@ -378,10 +367,6 @@
         <h2 class="title" id="research-title">Research</h2>
         <div class="project">
           <h3>Promised Futures: emotions, imaginaries, and power in AI discourse</h3>
-          <p>Doctoral project, Institute of Sociology, Freie Universität Berlin</p>
-          <p>In <cite>The Intelligence Age</cite> (2024), Sam Altman, CEO of OpenAI, tied the promise of shared prosperity to the expansion of computing power, energy and chips. Paradoxically, control over this infrastructure is concentrated in the hands of a few players. Nvidia alone, the leading supplier of the processors used to train and run AI models, holds more than 80% of the data-centre market for these chips. At the same time, the digital industry’s declared lobbying expenditure in the EU rose from €97 million to €151 million between 2021 and 2025. Promises made by figures such as Altman have also been shaping feelings and expectations about AI: hope of abundance, urgency in the face of geopolitical competition, and fear of its risks.</p>
-          <p>Beckert uses the concept of promissory legitimacy to describe the support an authority secures when its promises about the future are credible and serve to justify decisions in the present. This project extends the concept, originally formulated for political leaders, to the heads of AI companies. Building on it, the study will analyse the futures and risks of AI projected in these executives’ discourse and in news coverage, the feeling rules these projections convey, and the extent to which newspapers reproduce, transform or contest the industry’s visions. It seeks to understand under what conditions these projections cease to be corporate visions and become part of sociotechnical imaginaries, in the sense proposed by Jasanoff.</p>
-          <p>By bringing together corporate visions, journalistic mediation and public emotions, the research will contribute to an understanding of regulatory capture and the power asymmetries that shape public debate about AI in Europe, and inform the debate on a more transparent and democratically accountable European model of AI governance.</p>
         </div>
       </section>
     </div>
@@ -523,40 +508,6 @@
       </section>
     </div>
 
-    <!-- CV -->
-    <div class="volume cv">
-      <a class="spine" href="#cv">CV</a>
-      <section class="page" id="cv" tabindex="-1" aria-labelledby="cv-title">
-        <h2 class="title" id="cv-title">CV</h2>
-        <p><a class="button" href="CV_Barbara_Mota.pdf" target="_blank" rel="noopener">Download CV (PDF)</a></p>
-
-        <h3>Skills</h3>
-        <p>Qualitative and quantitative data collection and analysis; topic modeling; sentiment analysis; NLP; policy analysis; grant proposal writing; statistical software and packages (Excel, STATA, SPSS, R); R, R Studio, R Markdown; GitHub; reference management software (Mendeley, Zotero and EndNote)</p>
-
-        <h3>Networks and Memberships</h3>
-        <ul>
-          <li>American Sociological Association (ASA), Member</li>
-          <li>European Political Science Society (EPSS), Member</li>
-        </ul>
-
-        <h3>Peer Review</h3>
-        <p>Ad hoc reviewer: <cite>Asian Journal of Communication</cite> (Taylor &amp; Francis), 2026</p>
-
-        <h3>Languages</h3>
-        <p>Mother tongue: Portuguese</p>
-        <table class="levels">
-          <thead><tr><td></td><th scope="col">English</th><th scope="col">German</th></tr></thead>
-          <tbody>
-            <tr><th scope="row">Listening</th><td>C1</td><td>B1</td></tr>
-            <tr><th scope="row">Reading</th><td>C1</td><td>B1</td></tr>
-            <tr><th scope="row">Spoken production</th><td>B2</td><td>B1</td></tr>
-            <tr><th scope="row">Spoken interaction</th><td>B2</td><td>B1</td></tr>
-            <tr><th scope="row">Writing</th><td>C1</td><td>B1</td></tr>
-          </tbody>
-        </table>
-        <p>Levels: A1 and A2: Basic user; B1 and B2: Independent user; C1 and C2: Proficient user</p>
-      </section>
-    </div>
 
   </main>
 
